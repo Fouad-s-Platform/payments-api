@@ -47,3 +47,9 @@ secure Python CI golden path:
 
 This is a reference service for platform engineering
 and security validation. It does not process real payments.
+
+## Continuous Integration
+
+Changes pushed to the main branch automatically trigger
+the platform-managed secure CI pipeline through authenticated
+GitHub webhooks.
