@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Payments reference service for Fouad's Platform">
+    <title>Payments Service | Fouad's Platform</title>
+    <style>
+        :root {
+            color-scheme: dark;
+            --background: #0b1120;
+            --surface: #111b2e;
+            --border: #263449;
+            --text: #f1f5f9;
+            --muted: #94a3b8;
+            --accent: #60a5fa;
+            --success: #4ade80;
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            background: var(--background);
+            color: var(--text);
+            font-family: system-ui, -apple-system, sans-serif;
+            line-height: 1.6;
+        }
+
+        header {
+            border-bottom: 1px solid var(--border);
+            padding: 20px 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .brand {
+            font-size: 19px;
+            font-weight: 700;
+        }
+
+        .environment {
+            color: var(--accent);
+            font-size: 12px;
+            letter-spacing: 1.5px;
+        }
+
+        main {
+            max-width: 1040px;
+            margin: 64px auto;
+            padding: 0 24px;
+        }
+
+        .eyebrow {
+            color: var(--accent);
+            font-size: 12px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        h1 {
+            font-size: clamp(32px, 5vw, 48px);
+            letter-spacing: -1.5px;
+            margin: 12px 0;
+        }
+
+        h2 { font-size: 19px; }
+
+        p { color: var(--muted); }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+            gap: 16px;
+            margin: 36px 0;
+        }
+
+        .card, .panel {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 24px;
+        }
+
+        .label {
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        .value {
+            font-size: 22px;
+            font-weight: 600;
+            margin-top: 8px;
+        }
+
+        .success { color: var(--success); }
+
+        .panel { margin-bottom: 24px; }
+
+        .endpoint {
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            padding: 14px 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .endpoint:last-child { border-bottom: 0; }
+
+        .method {
+            color: var(--accent);
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        a {
+            color: var(--text);
+            text-decoration: none;
+        }
+
+        a:hover { color: var(--accent); }
+
+        .description {
+            margin-left: auto;
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        footer {
+            text-align: center;
+            color: var(--muted);
+            font-size: 13px;
+            padding: 32px 20px;
+            border-top: 1px solid var(--border);
+        }
+
+        @media (max-width: 600px) {
+            main { margin: 32px auto; }
+            .description { display: none; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="brand">Fouad's Platform</div>
+        <div class="environment">{{ENVIRONMENT}}</div>
+    </header>
+
+    <main>
+        <div class="eyebrow">Internal Developer Platform / Reference Service</div>
+
+        <h1>Payments Service</h1>
+
+        <p>
+            A cloud-native reference application demonstrating secure,
+            automated and observable software delivery.
+        </p>
+
+        <section class="grid" aria-label="Service information">
+            <div class="card">
+                <div class="label">Application version</div>
+                <div class="value">v{{VERSION}}</div>
+            </div>
+
+            <div class="card">
+                <div class="label">Service status</div>
+                <div class="value success">Responding</div>
+            </div>
+
+            <div class="card">
+                <div class="label">Runtime</div>
+                <div class="value">Kubernetes</div>
+            </div>
+
+            <div class="card">
+                <div class="label">Delivery model</div>
+                <div class="value">GitOps</div>
+            </div>
+        </section>
+
+        <section class="panel">
+            <h2>Service endpoints</h2>
+
+            <div class="endpoint">
+                <span class="method">GET</span>
+                <a href="/api">/api</a>
+                <span class="description">Service metadata</span>
+            </div>
+
+            <div class="endpoint">
+                <span class="method">GET</span>
+                <a href="/healthz">/healthz</a>
+                <span class="description">Liveness probe</span>
+            </div>
+
+            <div class="endpoint">
+                <span class="method">GET</span>
+                <a href="/readyz">/readyz</a>
+                <span class="description">Readiness probe</span>
+            </div>
+
+            <div class="endpoint">
+                <span class="method">GET</span>
+                <a href="/docs">/docs</a>
+                <span class="description">API documentation</span>
+            </div>
+        </section>
+
+        <section class="panel">
+            <h2>Platform integration</h2>
+            <p>
+                Designed for automated testing, vulnerability scanning,
+                software bill of materials generation, signed container
+                images and declarative GitOps delivery.
+            </p>
+            <p>
+                This reference service does not process real payments
+                or store financial information.
+            </p>
+        </section>
+    </main>
+
+    <footer>
+        Fouad's Platform &mdash; Build. Deploy. Operate. Secure.
+    </footer>
+</body>
+</html>

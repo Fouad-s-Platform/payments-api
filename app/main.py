@@ -1,14 +1,39 @@
+import os
+from html import escape
+from pathlib import Path
+
 from fastapi import FastAPI
+from fastapi.responses import HTMLResponse
+
+SERVICE_NAME = "payments-api"
+VERSION = "0.2.0"
+ENVIRONMENT = os.getenv("APP_ENV", "local")
+
+TEMPLATE_PATH = Path(__file__).parent / "templates" / "index.html"
+HTML_TEMPLATE = TEMPLATE_PATH.read_text(encoding="utf-8")
 
 app = FastAPI(
     title="Payments API",
-    version="0.1.0",
+    version=VERSION,
 )
 
 
-@app.get("/")
+@app.get("/", response_class=HTMLResponse, include_in_schema=False)
 def root():
-    return {"service": "payments-api", "version": "0.1.0"}
+    return (
+        HTML_TEMPLATE
+        .replace("{{VERSION}}", escape(VERSION))
+        .replace("{{ENVIRONMENT}}", escape(ENVIRONMENT.upper()))
+    )
+
+
+@app.get("/api")
+def service_info():
+    return {
+        "service": SERVICE_NAME,
+        "version": VERSION,
+        "environment": ENVIRONMENT,
+    }
 
 
 @app.get("/healthz")
