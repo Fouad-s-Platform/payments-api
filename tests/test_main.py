@@ -47,3 +47,15 @@ def test_openapi_version():
 
     assert response.status_code == 200
     assert response.json()["info"]["version"] == VERSION
+
+
+def test_release_info():
+    response = client.get("/api/release")
+
+    assert response.status_code == 200
+    assert response.json() == {
+        "service": "payments-api",
+        "version": VERSION,
+        "environment": ENVIRONMENT,
+        "release": "progressive-delivery",
+    }

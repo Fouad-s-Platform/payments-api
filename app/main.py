@@ -6,7 +6,7 @@ from fastapi import FastAPI
 from fastapi.responses import HTMLResponse
 
 SERVICE_NAME = "payments-api"
-VERSION = "0.2.0"
+VERSION = "0.3.0"
 ENVIRONMENT = os.getenv("APP_ENV", "local")
 
 TEMPLATE_PATH = Path(__file__).parent / "templates" / "index.html"
@@ -44,3 +44,13 @@ def health():
 @app.get("/readyz")
 def readiness():
     return {"status": "ready"}
+
+
+@app.get("/api/release")
+def release_info():
+    return {
+        "service": SERVICE_NAME,
+        "version": VERSION,
+        "environment": ENVIRONMENT,
+        "release": "progressive-delivery",
+    }
