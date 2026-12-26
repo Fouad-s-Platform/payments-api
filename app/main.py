@@ -4,9 +4,10 @@ from pathlib import Path
 
 from fastapi import FastAPI
 from fastapi.responses import HTMLResponse
+from app.metrics import metrics_lifespan, record_http_metrics
 
 SERVICE_NAME = "payments-api"
-VERSION = "0.3.0"
+VERSION = "0.4.0"
 ENVIRONMENT = os.getenv("APP_ENV", "local")
 
 TEMPLATE_PATH = Path(__file__).parent / "templates" / "index.html"
@@ -15,7 +16,11 @@ HTML_TEMPLATE = TEMPLATE_PATH.read_text(encoding="utf-8")
 app = FastAPI(
     title="Payments API",
     version=VERSION,
+    lifespan=metrics_lifespan,
 )
+
+
+app.middleware("http")(record_http_metrics)
 
 
 @app.get("/", response_class=HTMLResponse, include_in_schema=False)
